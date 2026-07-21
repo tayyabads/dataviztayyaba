@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode surface tokens */
+  --surface: 210 33% 99%;
+  --surface-foreground: 222 47% 8%;
+
+  /* shadcn/ui contract, light mode — Signal Navy on a near-white surface */
+  --background: 210 33% 99%;
+  --foreground: 222 47% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 8%;
+  --primary: 221 91% 62%; /* signal blue */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 214 32% 94%;
+  --secondary-foreground: 222 47% 12%;
+  --muted: 214 32% 94%;
+  --muted-foreground: 220 9% 40%;
+  --accent: 214 32% 94%;
+  --accent-foreground: 222 47% 12%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 20% 90%;
+  --input: 220 20% 90%;
+  --ring: 221 91% 62%;
+  --radius: 0.75rem;
+
+  /* Signal Navy brand scale, light mode — components reach for the
+     navy, ink, and signal-soft tokens directly (not just the shadcn
+     contract above), so these need their own light/dark pair too. */
+  --navy-950: 210 25% 97%;
+  --navy-900: 210 20% 94%;
+  --navy-800: 0 0% 100%;
+  --navy-700: 214 28% 91%;
+  --ink-100: 222 47% 8%;
+  --ink-300: 222 20% 32%;
+  --ink-400: 220 10% 46%;
+  --ink-600: 220 12% 68%;
+  --signal-soft: 221 83% 46%;
+}
+
+.dark {
+  --surface: 222 45% 6%;
+  --surface-foreground: 210 33% 94%;
+
+  /* shadcn/ui contract, dark mode — Signal Navy native */
+  --background: 222 52% 5%; /* navy-950 */
+  --foreground: 213 38% 92%; /* ink-100 */
+  --card: 220 45% 9%; /* navy-800 */
+  --card-foreground: 213 38% 92%;
+  --popover: 220 45% 9%;
+  --popover-foreground: 213 38% 92%;
+  --primary: 221 91% 62%; /* signal blue */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 35% 13%;
+  --secondary-foreground: 213 38% 92%;
+  --muted: 220 35% 13%;
+  --muted-foreground: 220 14% 62%;
+  --accent: 220 35% 13%;
+  --accent-foreground: 213 38% 92%;
+  --destructive: 0 63% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 30% 16%;
+  --input: 220 30% 16%;
+  --ring: 221 91% 62%;
+  --radius: 0.75rem;
+
+  /* Signal Navy brand scale, dark mode — matches the original static
+     hex palette (navy-950 #060A14, ink-100 #E7ECF5, etc.) exactly. */
+  --navy-950: 223 54% 5%;
+  --navy-900: 220 49% 8%;
+  --navy-800: 222 46% 11%;
+  --navy-700: 219 42% 14%;
+  --ink-100: 219 41% 93%;
+  --ink-300: 220 19% 75%;
+  --ink-400: 221 14% 60%;
+  --ink-600: 221 14% 41%;
+  --signal-soft: 221 100% 75%;
+}
+
+@layer base {
+  * {
+    @apply border-ink-400/10;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis owns smooth scroll; avoid double handling */
+  }
+
+  body {
+    @apply bg-surface text-surface-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-signal/30 text-inherit;
+  }
+
+  /* Visible, accessible focus ring — never remove outline without replacing it */
+  :focus-visible {
+    @apply outline-none ring-2 ring-signal ring-offset-2 ring-offset-surface;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
